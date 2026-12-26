@@ -1,0 +1,34 @@
+[project]
+name = "vehicle-detection-tracking"
+version = "0.1.0"
+description = "Headless experimental traffic detection and centroid tracking"
+requires-python = ">=3.12,<3.14"
+dependencies = ["numpy>=1.26", "opencv-python>=4.7", "PyYAML>=6"]
+
+[project.optional-dependencies]
+yolo = ["ultralytics>=8.4,<9"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vehicle_pipeline"]
+
+[project.scripts]
+vehicle-track = "vehicle_pipeline.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["real_model: opt-in local pretrained checkpoint integration"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = [".uv-cache", ".local"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "C4"]

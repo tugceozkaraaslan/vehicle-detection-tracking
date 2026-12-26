@@ -1,0 +1,8 @@
+model: yolo26n.pt
+confidence: 0.25
+image_size: 640
+device: cpu
+classes: [car, truck, bus, motorcycle, bicycle, person]
+max_detections: 300
+tracking: true
+# Association defaults are 60 pixels and 5 missed updates.
